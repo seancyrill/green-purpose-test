@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Green Purpose Test
 
-## Getting Started
+- Thank you for this fun opportunity.
+- Hopefully I completed everything.
+- I made a button that redirects you to the server component right at the start.
+- It was mostly smooth but some things I had trouble with are, making jest work, and testing. But hopefully I ironed it out.
+- There is a component that is specifically mentioned not to use client side fetches and I almost did because I just made the endpoints, I was too excited to use it :D
 
-First, run the development server:
+## Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js and npm installed
+
+## Installation
+
+1. Clone the repository:
+   ```sh
+   git clone <repository-url>
+   cd <project-directory>
+   ```
+2. Install dependencies:
+   ```sh
+   npm install
+   ```
+3. Generate prisma client
+   ```sh
+    npx prisma generate
+   ```
+4. Run locally
+   ```sh
+    npm run dev
+   ```
+
+# API
+
+#### Base URL
+
+```
+http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Endpoints
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### GET /message
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Response:**
 
-## Learn More
+`status` `200`
 
-To learn more about Next.js, take a look at the following resources:
+```ts
+{
+  success: *secret message*
+  data: {
+    id: string
+    text: string
+  }[]
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`status` `400`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+{
+  error: "Text message missing"
+}
+```
 
-## Deploy on Vercel
+```ts
+{
+  error: "Message is empty"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`status` `404`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```ts
+{
+  error: "No message saved"
+}
+```
+
+### POST /message
+
+**Response:**
+
+`status` `201`
+
+```ts
+{
+  success: *secret message*
+  data: {
+    id: string
+    text: string
+  }
+}
+```
+
+`status` `404`
+
+```ts
+{
+  error: "No message saved"
+}
+```

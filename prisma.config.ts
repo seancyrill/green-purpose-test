@@ -1,0 +1,15 @@
+import { defineConfig } from "prisma/config"
+import path from "path"
+
+const dbPath = path.resolve("./prisma/dev.db")
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: {
+    path: "prisma/migrations",
+  },
+  engine: "classic",
+  datasource: {
+    url: `file:${dbPath}`,
+  },
+})
